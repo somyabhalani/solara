@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://solara-dash.vercel.app/sitemap.xml

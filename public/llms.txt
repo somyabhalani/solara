@@ -1,0 +1,24 @@
+# Solara
+
+> Solara is a browser-based solar planning and sizing calculator by Ananta Labs.
+
+## Official website
+
+- https://solara-dash.vercel.app/
+
+## What Solara does
+
+Solara helps households, offices, farms, shops, and warehouses estimate solar system requirements from four inputs: appliance lists, direct connected load and operating hours, available roof area, or an existing solar array.
+
+The tool calculates estimated solar capacity, whole-panel count, required roof footprint, daily/monthly/annual energy generation, seasonal yield, appliance demand, and a downloadable PDF solar blueprint.
+
+## Important context
+
+Results are planning estimates based on declared assumptions for peak sun hours, system efficiency, panel ratings, roof buffers, and seasonal adjustment. They are not a final electrical, structural, financial, or installation design. A qualified solar professional should verify a real installation.
+
+## Publisher and contact
+
+- Publisher: Ananta Labs
+- Publisher website: https://anantalabs.app
+- Publisher email: hello@anantalabs.app
+- Product contact: somyabhalani@gmail.com
