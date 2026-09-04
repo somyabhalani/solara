@@ -237,8 +237,8 @@ export default function App() {
 
   // --- DYNAMIC CALCULATIONS CONNECTOR ---
   const results: CalculationResults = React.useMemo(() => {
-    let dailyDemandKwh = 10;
-    let connectedLoadKw = 2;
+    let dailyDemandKwh = 0;
+    let connectedLoadKw = 0;
 
     switch (activeTab) {
       case 'appliances': {
@@ -267,12 +267,7 @@ export default function App() {
       }
     }
 
-    // Default return
-    return calculateSolarPlan(
-      Math.max(0.1, dailyDemandKwh),
-      Math.max(0.1, connectedLoadKw),
-      selectedPanel
-    );
+    return calculateSolarPlan(dailyDemandKwh, connectedLoadKw, selectedPanel);
   }, [
     activeTab,
     appliances,
@@ -300,7 +295,7 @@ export default function App() {
           'Planning Mode': 'Appliance load lists',
           'Total Appliances Added': appliances.length,
           'Active Connected Peak Load': `${results.connectedLoadKw} kW`,
-          'Daily Energy Demand': `${results.dailyDemandKwh} kW/h/day`
+          'Daily Energy Demand': `${results.dailyDemandKwh} kWh/day`
         };
         break;
       case 'direct':
@@ -308,7 +303,7 @@ export default function App() {
           'Planning Mode': 'Direct Power Specification',
           'Input Load Capacity': `${requiredLoadKw} kW`,
           'Daily Operation duration': `${hoursOfOperation} Hours`,
-          'Energy Demand': `${results.dailyDemandKwh} kW/h/day`
+          'Energy Demand': `${results.dailyDemandKwh} kWh/day`
         };
         break;
       case 'roof':
@@ -334,7 +329,8 @@ export default function App() {
       modeName: activeTab.toUpperCase(),
       inputDetails,
       selectedPanel,
-      results
+      results,
+      appliances: activeTab === 'appliances' ? appliances : []
     });
 
     canvasConfetti({ particleCount: 80, spread: 80, origin: { x: 0.1, y: 0.8 } });
@@ -462,8 +458,8 @@ export default function App() {
           <div className="w-full md:w-56 bg-stone-50 border border-stone-200 rounded-2xl p-4 flex flex-col justify-between shrink-0 shadow-sm">
             <span className="text-[10px] font-bold text-stone-500 uppercase tracking-widest">Expected Yield (Standard)</span>
             <div className="flex flex-col mt-2">
-              <span className="text-3xl font-extrabold text-stone-850 tracking-tight">{results.expectedDailyGenKwh} <span className="text-xs">kW/h</span></span>
-              <span className="text-[10px] text-stone-500 mt-1">Monthly average: <strong className="text-stone-700">{results.expectedMonthlyGenKwh} kW/h</strong></span>
+              <span className="text-3xl font-extrabold text-stone-850 tracking-tight">{results.expectedDailyGenKwh} <span className="text-xs">kWh</span></span>
+              <span className="text-[10px] text-stone-500 mt-1">Monthly average: <strong className="text-stone-700">{results.expectedMonthlyGenKwh} kWh</strong></span>
             </div>
           </div>
 
@@ -599,10 +595,16 @@ export default function App() {
                         const cap = parseFloat(e.target.value);
                         if (activeTab === 'direct') {
                           setRequiredLoadKw(cap);
-                        } else if (activeTab === 'appliances') {
-                          // Standard bypass load adjust
+                        } else if (activeTab === 'appliances' && appliances.length > 0) {
+                          const currentDailyDemand = appliances.reduce(
+                            (total, app) => total + (app.quantity * app.wattage * app.hoursPerDay) / 1000,
+                            0
+                          );
+                          const hoursPerDay = currentDailyDemand > 0
+                            ? currentDailyDemand / Math.max(0.01, results.connectedLoadKw)
+                            : 4.4;
                           setAppliances([
-                            { id: 'ov_1', name: 'Fine-tuned System Load', quantity: 1, wattage: Math.round(cap * 1000), hoursPerDay: 4.4, category: 'other' }
+                            { id: 'ov_1', name: 'Fine-tuned System Load', quantity: 1, wattage: Math.round(cap * 1000), hoursPerDay: Math.min(24, hoursPerDay), category: 'other' }
                           ]);
                         }
                       }}
@@ -709,7 +711,7 @@ export default function App() {
       <footer className="border-t border-stone-200 bg-white py-10 mt-12 transition-all">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-stone-550 font-medium">
           
-          {/* Powered by Ananta Labs */}
+          {/* Ownership and contact */}
           <div className="flex flex-col items-center md:items-start gap-1">
             <img
               src="/logo.png"
@@ -723,7 +725,9 @@ export default function App() {
           <div className="flex flex-col items-center md:items-center gap-1.5">
             <span className="flex items-center gap-1">
               <Mail className="w-3.5 h-3.5 text-stone-500" />
-              Contact: <a href="mailto:hello@anantalabs.app" className="text-stone-500 hover:text-yellow-650 transition-colors">hello@anantalabs.app</a>
+              Contact: <a href="mailto:somyabhalani@gmail.com" className="text-stone-500 hover:text-yellow-650 transition-colors">somyabhalani@gmail.com</a>
+              <span className="text-stone-300">|</span>
+              <a href="mailto:hello@anantalabs.app" className="text-stone-500 hover:text-yellow-650 transition-colors">hello@anantalabs.app</a>
             </span>
             <span className="text-[10px] text-stone-400">&copy; 2026 Solara Intelligent Solar Blueprint. All Rights Reserved.</span>
           </div>
@@ -816,7 +820,7 @@ export default function App() {
             <div className="text-xs text-stone-600 space-y-3 max-h-[300px] overflow-y-auto custom-scrollbar">
               <p className="font-bold text-stone-800">Engineering Estimation Blueprint Disclaimer</p>
               <p>1. <strong>Estimates Only:</strong> All calculations provided by Solara are mathematical projections built on India region annual weather statistics. Solar irradiation variance, shadow degradation, dirty panels, and cable losses vary by individual site orientations.</p>
-              <p>2. <strong>No Liability:</strong> Solara and its developer Ananta Labs do not assume any legal or commercial liability for purchases, design costs, structural issues, or mechanical failures occurring during actual property solar installations. Always consult a certified solar engineer before purchasing physical hardware.</p>
+              <p>2. <strong>No Liability:</strong> Solara and Ananta Labs do not assume any legal or commercial liability for purchases, design costs, structural issues, or mechanical failures occurring during actual property solar installations. Always consult a certified solar engineer before purchasing physical hardware.</p>
             </div>
             <div className="pt-3.5 border-t border-stone-100 flex justify-end">
               <button

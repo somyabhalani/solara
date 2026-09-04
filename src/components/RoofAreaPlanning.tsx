@@ -128,7 +128,7 @@ export const RoofAreaPlanning: React.FC<RoofAreaPlanningProps> = ({
         </div>
         <div className="bg-stone-100 border border-stone-200/80 rounded-2xl p-4 flex flex-col justify-between">
           <span className="text-[10px] font-bold text-stone-500 uppercase tracking-widest">Max Expected Daily Gen</span>
-          <span className="text-base font-extrabold text-stone-800 mt-2">{expectedDailyGenKwh.toFixed(1)} kW/h</span>
+          <span className="text-base font-extrabold text-stone-800 mt-2">{expectedDailyGenKwh.toFixed(1)} kWh</span>
           <span className="text-[9px] text-stone-450 mt-1">Yield at 5.5 sun hours</span>
         </div>
       </div>

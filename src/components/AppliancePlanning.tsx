@@ -100,7 +100,7 @@ export const AppliancePlanning: React.FC<AppliancePlanningProps> = ({
               <span className="text-xs font-black text-stone-500 tracking-wider uppercase">Current Appliance List ({appliances.length})</span>
               <div className="flex items-center space-x-4 text-[11px] text-stone-550">
                 <span>Load: <strong className="text-stone-850">{totals.connectedLoadKw} kW</strong></span>
-                <span>Demand: <strong className="text-stone-850">{totals.dailyKwh} kW/h</strong></span>
+                <span>Demand: <strong className="text-stone-850">{totals.dailyKwh} kWh</strong></span>
               </div>
             </div>
 
@@ -178,7 +178,7 @@ export const AppliancePlanning: React.FC<AppliancePlanningProps> = ({
                     <div className="text-right flex flex-col">
                       <span className="text-[10px] text-stone-500 font-medium">Subtotal Energy</span>
                       <span className="text-xs font-extrabold text-yellow-600">
-                        {((app.quantity * app.wattage * app.hoursPerDay) / 1000).toFixed(2)} kW/h
+                        {((app.quantity * app.wattage * app.hoursPerDay) / 1000).toFixed(2)} kWh
                       </span>
                     </div>
 

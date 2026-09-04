@@ -103,7 +103,7 @@ export function calculateSolarPlan(
 
   // 2. Panel Counts (rounded up)
   const panelCapacityKw = panelSpec.wattage / 1000;
-  const panelsCount = Math.max(1, Math.ceil(requiredSolarCapacityKw / panelCapacityKw));
+  const panelsCount = Math.max(0, Math.ceil(requiredSolarCapacityKw / panelCapacityKw));
   const finalSolarCapacityKw = panelsCount * panelCapacityKw;
 
   // 3. Roof Area Required
@@ -189,15 +189,28 @@ export function calculateFromRoofArea(
   const actualUsedAreaSqM = maxPanels * panelAreaSqM;
   const roofUtilizationPct = areaInSqM > 0 ? (actualUsedAreaSqM / areaInSqM) * 100 : 0;
 
-  // Generate complete results assuming demand matches 70% of generation capability for illustration
-  const estimatedDemandKwh = expectedDailyGenKwh > 0 ? expectedDailyGenKwh * 0.7 : 10;
-  const results = calculateSolarPlan(estimatedDemandKwh, maxCapacityKw * 0.8, selectedPanelWattage);
+  // Roof mode describes available generation; it does not know the property's demand.
+  const results = calculateSolarPlan(0, 0, selectedPanelWattage);
   
   // Override sizing details with roof planning calculations
   results.panelsCount = maxPanels;
   results.requiredSolarCapacityKw = parseFloat(maxCapacityKw.toFixed(2));
   results.roofAreaRequiredSqM = parseFloat(actualUsedAreaSqM.toFixed(1));
   results.roofAreaRequiredSqFt = parseFloat((actualUsedAreaSqM * 10.7639).toFixed(1));
+  results.expectedDailyGenKwh = parseFloat(expectedDailyGenKwh.toFixed(2));
+  results.expectedMonthlyGenKwh = parseFloat((expectedDailyGenKwh * 30).toFixed(1));
+  results.expectedAnnualGenKwh = parseFloat((expectedDailyGenKwh * 365).toFixed(1));
+
+  const seasonal = SOLAR_ASSUMPTIONS.seasonalAdjustments;
+  results.summer.dailyGenKwh = parseFloat((expectedDailyGenKwh * seasonal.summer).toFixed(2));
+  results.summer.monthlyGenKwh = parseFloat((expectedDailyGenKwh * seasonal.summer * 30).toFixed(1));
+  results.summer.surplusDeficitKwh = parseFloat((expectedDailyGenKwh * seasonal.summer * 30).toFixed(1));
+  results.winter.dailyGenKwh = parseFloat((expectedDailyGenKwh * seasonal.winter).toFixed(2));
+  results.winter.monthlyGenKwh = parseFloat((expectedDailyGenKwh * seasonal.winter * 30).toFixed(1));
+  results.winter.surplusDeficitKwh = parseFloat((expectedDailyGenKwh * seasonal.winter * 30).toFixed(1));
+  results.monsoon.dailyGenKwh = parseFloat((expectedDailyGenKwh * seasonal.monsoon).toFixed(2));
+  results.monsoon.monthlyGenKwh = parseFloat((expectedDailyGenKwh * seasonal.monsoon * 30).toFixed(1));
+  results.monsoon.surplusDeficitKwh = parseFloat((expectedDailyGenKwh * seasonal.monsoon * 30).toFixed(1));
 
   return {
     maxPanels,

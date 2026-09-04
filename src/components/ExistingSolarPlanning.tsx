@@ -126,7 +126,7 @@ export const ExistingSolarPlanning: React.FC<ExistingSolarPlanningProps> = ({
           </div>
           <div className="bg-stone-100 border border-stone-200/80 rounded-2xl p-4 flex flex-col justify-between">
             <span className="text-[10px] font-bold text-stone-500 uppercase tracking-widest">Expected Daily Gen</span>
-            <span className="text-base font-extrabold text-stone-850 mt-2">{expectedDailyGenKwh.toFixed(1)} kW/h</span>
+            <span className="text-base font-extrabold text-stone-850 mt-2">{expectedDailyGenKwh.toFixed(1)} kWh</span>
             <span className="text-[9px] text-stone-450 mt-1">Average yield per day</span>
           </div>
         </div>

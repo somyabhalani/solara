@@ -59,16 +59,16 @@ export const SeasonalComparison: React.FC<SeasonalComparisonProps> = ({ results 
           <p className="font-bold text-stone-800">{dataPoint.name}</p>
           <div className="flex justify-between space-x-6">
             <span className="text-stone-500 font-semibold">Solar Yield:</span>
-            <span className="font-bold text-yellow-600">{dataPoint.generation} kW/h</span>
+            <span className="font-bold text-yellow-600">{dataPoint.generation} kWh</span>
           </div>
           <div className="flex justify-between space-x-6">
             <span className="text-stone-500 font-semibold">Daily Demand:</span>
-            <span className="font-bold text-stone-700">{dataPoint.demand} kW/h</span>
+            <span className="font-bold text-stone-700">{dataPoint.demand} kWh</span>
           </div>
           <div className="border-t border-stone-100 pt-1.5 flex justify-between space-x-6">
             <span className="text-stone-500 font-semibold">Net Energy:</span>
             <span className={`font-bold ${isSurplus ? 'text-emerald-600' : 'text-rose-600'}`}>
-              {isSurplus ? `+${dataPoint.balance}` : dataPoint.balance} kW/h
+              {isSurplus ? `+${dataPoint.balance}` : dataPoint.balance} kWh
             </span>
           </div>
         </div>
@@ -102,7 +102,7 @@ export const SeasonalComparison: React.FC<SeasonalComparisonProps> = ({ results 
               fontSize={10}
               tickLine={false}
               axisLine={false}
-              label={{ value: 'Daily Energy (kW/h)', angle: -90, position: 'insideLeft', offset: 5, fill: '#78716c', fontSize: 10 }}
+               label={{ value: 'Daily Energy (kWh)', angle: -90, position: 'insideLeft', offset: 5, fill: '#78716c', fontSize: 10 }}
             />
             <Tooltip content={<CustomTooltip />} cursor={{ fill: '#f5f5f4', opacity: 0.2 }} />
             
@@ -133,7 +133,7 @@ export const SeasonalComparison: React.FC<SeasonalComparisonProps> = ({ results 
               <div className="flex flex-col pt-1">
                 <span className="text-[10px] text-stone-400">Yield / Mo</span>
                 <span className="font-bold text-stone-700">
-                  {idx === 0 ? summer.monthlyGenKwh : idx === 1 ? winter.monthlyGenKwh : monsoon.monthlyGenKwh} kW/h
+                   {idx === 0 ? summer.monthlyGenKwh : idx === 1 ? winter.monthlyGenKwh : monsoon.monthlyGenKwh} kWh
                 </span>
               </div>
               <div className="flex items-center space-x-1 pt-1.5 border-t border-stone-100 mt-1">
@@ -143,7 +143,7 @@ export const SeasonalComparison: React.FC<SeasonalComparisonProps> = ({ results 
                   <AlertTriangle className="w-3.5 h-3.5 text-rose-600 shrink-0" />
                 )}
                 <span className={`font-bold text-[10px] truncate ${isSurplus ? 'text-emerald-600' : 'text-rose-600'}`}>
-                  {isSurplus ? `+${(item.balance * 30).toFixed(0)} kW/h` : `${(item.balance * 30).toFixed(0)} kW/h`}
+                   {isSurplus ? `+${(item.balance * 30).toFixed(0)} kWh` : `${(item.balance * 30).toFixed(0)} kWh`}
                 </span>
               </div>
             </div>

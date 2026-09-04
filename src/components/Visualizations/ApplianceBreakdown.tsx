@@ -61,7 +61,7 @@ export const ApplianceBreakdown: React.FC<ApplianceBreakdownProps> = ({ applianc
           <p className="font-bold text-stone-850">{dataPoint.name}</p>
           <div className="flex justify-between space-x-6">
             <span className="text-stone-500 font-semibold">Consumption:</span>
-            <span className="font-bold text-yellow-600">{dataPoint.value.toFixed(2)} kW/h/day</span>
+            <span className="font-bold text-yellow-600">{dataPoint.value.toFixed(2)} kWh/day</span>
           </div>
           <div className="flex justify-between space-x-6">
             <span className="text-stone-500 font-semibold">Load Share:</span>
@@ -129,7 +129,7 @@ export const ApplianceBreakdown: React.FC<ApplianceBreakdownProps> = ({ applianc
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center pointer-events-none flex flex-col items-center">
                 <span className="text-[10px] text-stone-400 font-bold uppercase tracking-wider">Total</span>
                 <span className="text-sm font-extrabold text-stone-850 mt-0.5">{totalDailyKwh.toFixed(1)}</span>
-                <span className="text-[9px] text-stone-500 font-bold">kW/h</span>
+                 <span className="text-[9px] text-stone-500 font-bold">kWh</span>
               </div>
             </div>
 

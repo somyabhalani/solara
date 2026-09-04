@@ -196,7 +196,7 @@ export const EnergyFlow: React.FC<EnergyFlowProps> = ({
               </div>
             </foreignObject>
             <text y="52" textAnchor="middle" fill="#44403c" className="font-extrabold text-[11px] tracking-wider uppercase">Daily Consumption</text>
-            <text y="68" textAnchor="middle" fill="#059669" className="font-extrabold text-[11px]">{demandKwh.toFixed(1)} kW/h</text>
+            <text y="68" textAnchor="middle" fill="#059669" className="font-extrabold text-[11px]">{demandKwh.toFixed(1)} kWh</text>
           </g>
  
           {/* Node 5: APPLIANCES */}

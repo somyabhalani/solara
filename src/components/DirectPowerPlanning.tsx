@@ -119,17 +119,17 @@ export const DirectPowerPlanning: React.FC<DirectPowerPlanningProps> = ({
       <div className="grid grid-cols-3 gap-4">
         <div className="bg-stone-100 border border-stone-200/80 rounded-2xl p-4 flex flex-col justify-between">
           <span className="text-[10px] font-bold text-stone-500 uppercase tracking-widest">Daily Energy Demand</span>
-          <span className="text-base font-extrabold text-yellow-600 mt-2">{dailyKwh.toFixed(1)} kW/h</span>
+          <span className="text-base font-extrabold text-yellow-600 mt-2">{dailyKwh.toFixed(1)} kWh</span>
           <span className="text-[9px] text-stone-450 mt-1">Kilowatt Hours / Day</span>
         </div>
         <div className="bg-stone-100 border border-stone-200/80 rounded-2xl p-4 flex flex-col justify-between">
           <span className="text-[10px] font-bold text-stone-500 uppercase tracking-widest">Monthly consumption</span>
-          <span className="text-base font-extrabold text-stone-800 mt-2">{monthlyKwh.toFixed(0)} kW/h</span>
+          <span className="text-base font-extrabold text-stone-800 mt-2">{monthlyKwh.toFixed(0)} kWh</span>
           <span className="text-[9px] text-stone-450 mt-1">Kilowatt Hours / Month</span>
         </div>
         <div className="bg-stone-100 border border-stone-200/80 rounded-2xl p-4 flex flex-col justify-between">
           <span className="text-[10px] font-bold text-stone-500 uppercase tracking-widest">Annual Consumption</span>
-          <span className="text-base font-extrabold text-stone-800 mt-2">{annualKwh.toLocaleString(undefined, { maximumFractionDigits: 0 })} kW/h</span>
+          <span className="text-base font-extrabold text-stone-800 mt-2">{annualKwh.toLocaleString(undefined, { maximumFractionDigits: 0 })} kWh</span>
           <span className="text-[9px] text-stone-450 mt-1">Kilowatt Hours / Year</span>
         </div>
       </div>
